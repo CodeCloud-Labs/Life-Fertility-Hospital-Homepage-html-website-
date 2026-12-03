@@ -1,0 +1,281 @@
+/* Section design and responsive layout. Loaded last, so it overrides style.css and pages.css. */
+
+/* =============== all screen sizes: cleaner cards, no heavy accent lines =============== */
+.svc--feature{border-bottom-width:1px}
+.svc--feature,.svc--ivf,.svc--gynaecology,.svc--obstetrics,.svc--laparoscopy{border-bottom-color:var(--color-border)}
+.dept-tags a{border-bottom:1px solid var(--color-border);border-radius:99px}
+.contact-cards ul{overflow:hidden}
+.contact-cards li:last-child{border-right:0}
+.paths a{border-bottom:0;background:#fff;border-radius:16px;padding:1.25rem .9rem;box-shadow:var(--shadow);transition:transform .3s var(--ease)}
+.paths a:hover{transform:translateY(-4px)}
+.regions__item{border-left-width:1px;border-radius:var(--radius-lg)}
+.photo-hero__card{border-left:0;border-radius:var(--radius-lg)}
+.notice--ok{border-left:0}
+.disclaimer{border-left:0;border-radius:var(--radius-lg)}
+.h-offset h1{border-left:0;padding-left:0}
+.hier__note{border-left:0;padding:.75rem 1rem;background:#f8f0f6;border-radius:var(--radius-lg)}
+.columns3 span{border-bottom:0;margin-bottom:.4rem;padding-bottom:0}
+
+/* Fertility treatments as cards */
+.treatments{gap:.75rem}
+.treatments li{border:0;background:rgba(255,255,255,.08);border-radius:14px;padding:1.1rem 1.1rem .35rem;transition:background-color .25s}
+.treatments li:hover,.treatments li:focus-within{background:rgba(255,255,255,.15)}
+.treatments li::before{content:none}
+
+/* Women's health list as cards */
+.index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.index>div{display:block;border:0;background:#faf3f8;border-radius:14px;padding:1.1rem}
+.index dt{margin-bottom:.35rem}
+
+/* Why choose us: numbered cards */
+.why__list{gap:1rem;counter-reset:why}
+.why__list li{counter-increment:why;border:0;background:var(--color-ivory);border-radius:14px;padding:1.4rem}
+.why__list li::before{content:counter(why,decimal-leading-zero);display:grid;place-items:center;width:42px;height:42px;margin-bottom:.9rem;border-radius:50%;background:#e4f1f0;color:var(--brand-teal-dark);font:400 1.1rem var(--font-display)}
+.why__list li:nth-child(even)::before{background:#f3e5ef;color:var(--brand-purple-dark)}
+
+/* About strengths as tiles */
+.strengths{display:grid;gap:.6rem}
+.strengths li{border:0;background:#fff;border-radius:12px;padding:.95rem 1rem;box-shadow:var(--shadow)}
+
+/* Numbered step lists as cards */
+.steps li{background:#fff;border:1px solid var(--color-border);border-radius:14px;padding:1.25rem}
+.steps li p:last-child{margin-bottom:0}
+
+/* Doctors on the homepage: heading beside the profile on wide screens */
+@media (min-width:1100px){
+  .section.doctors:has(.doc-swiper.is-single)>.container-xxl{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:2.5rem;align-items:center}
+  .section.doctors:has(.doc-swiper.is-single) .head{margin:0;max-width:none}
+  .section.doctors:has(.doc-swiper.is-single) .doc-swiper{min-width:0;width:100%}
+}
+
+/* =============== tablets =============== */
+@media (min-width:576px) and (max-width:1099.98px){
+  .quick ul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+  .quick li{flex:none}
+  .quick a{flex-direction:column;justify-content:flex-start;text-align:center;gap:.5rem;padding:1rem .35rem;font-size:.76rem;border:0;border-right:1px solid rgba(255,255,255,.12)}
+  .quick .fa-arrow-right{display:none}
+}
+@media (min-width:768px) and (max-width:991.98px){
+  .strengths{grid-template-columns:1fr}
+  .about__photo img{aspect-ratio:16/8}
+  .fertility__media{max-width:400px}
+  .womens__photo{aspect-ratio:16/8}
+  .svc--compact{grid-template-columns:38% minmax(0,1fr)}
+  .svc--compact figure{aspect-ratio:auto;min-height:150px}
+  .footer .row>nav,.footer .row>div:last-child{width:25%;flex:0 0 25%}
+  .footer .row>nav ul{display:block}
+  .treatments{grid-template-columns:1fr 1fr}
+  .why__list{grid-template-columns:1fr 1fr}
+  .card-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .card-grid .svc__body{padding-inline:.9rem}
+  .round-fig img{aspect-ratio:16/8}
+  .paths{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .paths a{grid-column:span 2}
+  .paths a:nth-child(4):nth-last-child(2){grid-column:2/span 2}
+}
+
+/* =============== phones =============== */
+@media (max-width:767.98px){
+  :root{--space-section:2.75rem}
+  .head{margin-bottom:1.35rem}
+  .eyebrow{font-size:.75rem;letter-spacing:.11em}
+  .tag{font-size:.75rem}
+
+  /* comfortable touch targets */
+  .utility ul a{display:inline-flex;align-items:center;min-height:40px}
+  .crumbs ol{padding:.15rem 0;align-items:center}
+  .crumbs a{display:inline-flex;align-items:center;min-height:36px}
+  .card-link{min-height:44px}
+
+  /* Hero: photo, headline and both buttons fit the first screen better */
+  .hero__media{height:28svh;min-height:180px;max-height:340px}
+  .hero__copy{padding:1.25rem 1.125rem 1.5rem}
+  .hero__copy .eyebrow{font-size:.75rem;letter-spacing:.08em;margin-bottom:.5rem}
+  .hero h1{font-size:clamp(1.9rem,8.6vw,2.6rem)}
+  .hero__lead{font-size:.92rem;margin:.6rem 0 1.1rem}
+  .hero .actions{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+  .hero .actions .btn{width:100%;padding-inline:.4rem;justify-content:center;font-size:.82rem;white-space:nowrap}
+  .hero .actions .btn i{display:none}
+  .hero .actions .btn--ghost{border-color:var(--brand-teal)}
+  .hero__values{margin-top:1.1rem;gap:.3rem 1rem;font-size:.75rem;letter-spacing:.12em;justify-content:center}
+
+  /* Quick specialties: one swipeable line */
+  .quick ul{display:flex;flex-wrap:nowrap;gap:.5rem;overflow-x:auto;scrollbar-width:none;padding-block:.75rem}
+  .quick ul::-webkit-scrollbar{display:none}
+  .quick li,.quick li:last-child{flex:0 0 auto}
+  .quick li a,.quick li:last-child a{padding:.45rem .9rem .45rem .45rem;border:1px solid rgba(255,255,255,.2);border-radius:99px;white-space:nowrap;min-height:48px}
+
+  /* About */
+  .about__photo img{aspect-ratio:16/10;border-radius:var(--radius-lg) 56px var(--radius-lg) var(--radius-lg)}
+  .strengths{grid-template-columns:1fr 1fr}
+  .strengths li{flex-direction:column;align-items:flex-start;gap:.5rem;font-size:.82rem;line-height:1.4}
+
+  /* Fertility */
+  .fertility__media{max-width:360px;padding:0 1.5rem 1.5rem 0}
+  .fertility__main{aspect-ratio:1;border-radius:150px 150px var(--radius-lg) var(--radius-lg)}
+  .treatments{grid-template-columns:1fr 1fr;gap:.6rem}
+  .treatments li{padding:.85rem .8rem .2rem}
+  .treatments h3{font-size:.95rem;line-height:1.35}
+  .treatments p{font-size:.8rem;line-height:1.55}
+  .fertility .actions .btn{width:100%}
+
+  /* Department cards: featured swipe, others in a two-column grid */
+  .svc-feature>.svc{display:flex;flex-direction:column}
+  .svc-feature .svc figure{flex:none;width:100%;height:auto;aspect-ratio:16/11}
+  .sub{margin:1.75rem 0 .9rem}
+  .svc-more{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+  .svc--compact{display:flex;flex-direction:column}
+  .svc--compact figure{flex:none;min-height:0;aspect-ratio:4/3}
+  .svc--compact .svc__body{padding:.7rem .75rem .25rem;display:flex;flex-direction:column;flex:1}
+  .svc--compact h3{font-size:.95rem;margin-bottom:.1rem}
+  .svc--compact p{display:none}
+  .svc--compact .card-link{font-size:.78rem;margin-top:auto}
+  .svc-help{padding:1rem;font-size:.82rem}
+  .svc-help h3{font-size:.95rem;line-height:1.35}
+  .svc-help .btn{width:100%;padding-inline:.4rem;font-size:.76rem;gap:.35rem}
+
+  /* Maternity swipe */
+  .stages{max-width:none;margin-inline:-1.125rem}
+  .stage:nth-child(2){padding:0}
+  .stage figure{aspect-ratio:4/4.2}
+  .stages+.rail-dots{margin-bottom:.5rem}
+
+  /* Women's health, reasons to choose */
+  .index{grid-template-columns:1fr;gap:.6rem}
+  .why__list{grid-template-columns:1fr;gap:.6rem}
+  .why__list li{display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:.9rem;padding:1rem}
+  .why__list li::before{grid-row:1/span 2;margin:0}
+  .why__list h3{font-size:.98rem;margin-bottom:.25rem}
+  .why__list p{font-size:.86rem}
+
+  /* Doctor cards: shorter portrait */
+  .doc figure,.doc-swiper.is-single .doc figure{aspect-ratio:16/11}
+  .doc figure img{object-position:50% 20%}
+  .doc__body{padding:1.15rem}
+
+  /* Gallery preview */
+  .gal-grid{grid-auto-rows:28vw;gap:.5rem}
+
+  /* Call-to-action buttons: one main button, two side by side */
+  .cta .actions{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+  .cta .actions>.btn:first-child{grid-column:1/-1}
+  .cta .actions>.btn:only-child{grid-column:1/-1}
+  .cta .btn{padding-inline:.6rem}
+
+  /* Services listing: compact rows instead of tall cards */
+  .card-grid{grid-template-columns:1fr;gap:.7rem}
+  .card-grid>.svc{display:grid;grid-template-columns:minmax(104px,32%) minmax(0,1fr)}
+  .card-grid>.svc figure{position:relative;aspect-ratio:auto;min-height:132px}
+  .card-grid>.svc img{position:absolute;inset:0}
+  .card-grid>.svc .svc__body{padding:.8rem .85rem .35rem}
+  .card-grid>.svc h3{font-size:.98rem;margin-bottom:.25rem}
+  .card-grid>.svc p{font-size:.8rem;line-height:1.5;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-bottom:.1rem}
+  .svc-hero{padding-block:1.75rem}
+  .svc-hero__grid{gap:1.5rem}
+  .svc-hero__pics img,.svc-hero__pics figure+figure img{aspect-ratio:1}
+  .dept-tags{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+  .dept-tags a{justify-content:space-between;min-height:46px;padding:.4rem .9rem;font-size:.8rem}
+  .jump{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:1.25rem;white-space:nowrap}
+  .jump a{min-height:44px;display:inline-flex;align-items:center}
+  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%;padding:3px}
+  .chips::-webkit-scrollbar,.jump::-webkit-scrollbar{display:none}
+  .chips>*{flex:none}
+  .toolbar>*{max-width:100%;min-width:0}
+  .toolbar .search{flex:1 1 100%;max-width:none}
+
+  /* Services page */
+  .jump{padding-block:2px}
+  .jump{gap:.5rem}
+  .jump a{padding:0 1rem;border:1px solid var(--color-border);border-radius:99px;background:var(--color-ivory)}
+  .pill-links--light{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+  .pill-links--light li:last-child:nth-child(odd){grid-column:1/-1}
+  .pill-links--light a{justify-content:space-between;width:100%;height:100%;padding:0 .8rem;font-size:.8rem}
+  .round-fig{border-radius:110px var(--radius-lg) var(--radius-lg)}
+  .round-fig img{aspect-ratio:16/10}
+  .band__grid{grid-template-columns:1fr 1fr;gap:1rem}
+  .band__grid>div{grid-column:1/-1;order:-1}
+  .two-lists{gap:1.75rem}
+  .two-lists ul{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+  .two-lists li:last-child:nth-child(odd){grid-column:1/-1}
+  .two-lists a{height:100%;min-height:52px;gap:0 .5rem;padding:.6rem .75rem;border:1px solid var(--color-border);border-radius:12px;background:#fff;font-size:.86rem;line-height:1.35}
+  .two-lists span{display:none}
+  .two-lists i.fa-arrow-right{grid-row:1}
+
+  /* Department pages */
+  .petals{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+  .petals li{padding:1rem .85rem;border-radius:32px 8px;font-size:.84rem;line-height:1.45}
+  .paths{grid-template-columns:1fr;gap:.6rem}
+  .paths a{display:grid;grid-template-columns:72px minmax(0,1fr) auto;grid-template-areas:"img title go" "img text go";column-gap:.85rem;align-items:center;text-align:left;padding:.75rem;box-shadow:none;border:1px solid var(--color-border)}
+  .paths a figure{grid-area:img;margin:0;width:72px}
+  .paths a h2,.paths a h3,.paths a strong{grid-area:title;font-size:.98rem;margin:0;align-self:end}
+  .paths a p{grid-area:text;margin:0;align-self:start;line-height:1.45}
+  .paths a>i{grid-area:go}
+  .journey article{display:flex;flex-direction:column;justify-content:flex-start;gap:.75rem;margin:0}
+  .journey article p{margin-bottom:0}
+  .journey figure{order:0!important;border-radius:var(--radius-lg) 56px}
+  .journey img{aspect-ratio:4/3}
+  .steps,.steps--3{gap:.6rem}
+  .steps li{display:grid;grid-template-columns:3rem minmax(0,1fr);column-gap:.5rem;padding:1rem}
+  .steps li::before{grid-row:1/span 4;line-height:1.2}
+  .steps li>*{grid-column:2}
+  .steps li h3{margin-bottom:.25rem}
+  .cycle{gap:.6rem}
+  .cycle li{display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:.9rem;padding:1rem}
+  .cycle li::before{grid-row:1/span 4;margin:0}
+  .cycle li>*{grid-column:2}
+  .info-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .info-grid>div{padding:1rem .85rem}
+  .info-grid h3{font-size:.92rem;line-height:1.35}
+  .info-grid p{font-size:.8rem;line-height:1.5}
+  .t-iui__facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin-top:1.25rem;padding-bottom:1.25rem}
+  .t-iui__facts li{padding:.75rem .6rem;border-radius:12px;background:#e9f4f3;font-size:.82rem;line-height:1.4}
+  .t-iui__facts strong{font-size:.68rem;letter-spacing:.04em;margin-bottom:.2rem}
+  .stepper__list{display:grid;gap:.6rem}
+  .stepper__list li{padding:1rem 1rem 1rem 3.75rem;border:1px solid var(--color-border);border-radius:14px;background:#fff}
+  .stepper__list li::before{left:.9rem;top:.85rem;font-size:1.7rem}
+  .stepper__list p{margin-bottom:0;font-size:.88rem}
+  .ages{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem .6rem}
+  .ages>*{padding:1.35rem .85rem .85rem;font-size:.82rem;line-height:1.5}
+  .ages h3{font-size:.94rem;margin-bottom:.3rem}
+  .ages p{margin-bottom:0}
+  main .proc th,main .proc td{padding:.6rem .45rem;overflow-wrap:break-word;font-size:.78rem}
+  main .proc--three tbody th{width:31%}
+  .related__list a{padding:.6rem}
+  .related__list figure{width:78px;height:66px}
+
+  /* About page */
+  .pill-links:not(.pill-links--light){display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+  .pill-links:not(.pill-links--light) a{justify-content:space-between;width:100%;height:100%;padding:.4rem .8rem;font-size:.8rem;line-height:1.35}
+  .pill-links:not(.pill-links--light) li:last-child:nth-child(odd){grid-column:1/-1}
+  .vm article{padding:1.35rem}
+  .about-hero{padding-top:1.5rem}
+
+  /* Contact */
+  .contact-cards ul{grid-template-columns:1fr 1fr}
+  .contact-cards li{padding:1rem .85rem;font-size:.84rem}
+
+  /* Footer: link groups open on tap */
+  .footer{padding-top:2.25rem}
+  .footer .row>nav{width:100%;flex:0 0 100%;margin-top:0}
+  .footer .row>nav+nav{margin-top:0}
+  .footer .row>div:last-child{width:100%;flex:0 0 100%}
+  .footer__toggle{display:flex;width:100%;align-items:center;justify-content:space-between;min-height:48px;padding:0;border:0;border-bottom:1px solid rgba(255,255,255,.14);background:none;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit}
+  .footer__toggle::after{content:"+";font-size:1.35rem;font-weight:400}
+  .footer__toggle[aria-expanded="true"]::after{content:"\2212"}
+  .footer nav h2{margin:0}
+  .footer nav ul{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem;padding-block:.35rem}
+  .footer .is-closed ul{display:none}
+  .footer a{padding:.55rem 0}
+  .footer__base a{margin-right:1rem}
+}
+
+@media (max-width:575.98px){
+  .petals{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .contact-cards ul{grid-template-columns:1fr 1fr}
+  .duo{grid-template-columns:1fr 1fr}
+}
+@media (max-width:359.98px){
+  .treatments,.petals,.strengths,.contact-cards ul,.pill-links:not(.pill-links--light){grid-template-columns:1fr}
+  .brand__tag{display:none}
+  .hero .actions{grid-template-columns:1fr}
+}

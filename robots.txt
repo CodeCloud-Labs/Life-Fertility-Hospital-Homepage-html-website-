@@ -1,0 +1,7 @@
+# While the site is in preview every page carries <meta name="robots" content="noindex, nofollow">.
+# Run  python3 tools/go-live.py  when you are ready to be indexed.
+User-agent: *
+Allow: /
+Disallow: /appointment-confirmation.html
+
+Sitemap: https://www.lifehospitallko.in/sitemap.xml

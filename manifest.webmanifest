@@ -1,0 +1,22 @@
+{
+  "name": "Lucknow Institute for Fertility & Endoscopy",
+  "short_name": "Life Hospital",
+  "description": "IVF, maternity, gynaecology and endoscopy care in Jankipuram, Lucknow.",
+  "id": "./",
+  "start_url": "./index.html?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#103F3E",
+  "lang": "en-IN",
+  "icons": [
+    {"src": "images/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "images/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "images/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Request appointment", "url": "book-appointment.html", "icons": [{"src": "images/icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Contact & directions", "url": "contact-us.html", "icons": [{"src": "images/icons/icon-192.png", "sizes": "192x192"}]}
+  ]
+}

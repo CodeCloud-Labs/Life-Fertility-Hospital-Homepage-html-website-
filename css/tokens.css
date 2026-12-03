@@ -1,0 +1,20 @@
+/* Design tokens: change brand values here only */
+:root{
+  --brand-teal:#197B78; --brand-teal-dark:#125C59; --brand-teal-deep:#103F3E;
+  --brand-purple:#873B78; --brand-purple-dark:#71305F;
+  --brand-yellow:#F9C83D; --brand-yellow-soft:#FFF4CE;
+  --color-white:#FFFFFF; --color-ivory:#F8F8F5; --color-light:#F1F3F1;
+  --color-text:#283332; --color-muted:#5d6866; /* slightly darker than #687371 for contrast on tinted panels */
+  --color-border:#E6EAE7;
+  --font-ui:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-display:'DM Serif Display',Georgia,'Times New Roman',serif;
+  --fs-hero:clamp(2.2rem,1.1rem + 3.2vw,4rem);
+  --fs-h2:clamp(1.75rem,1.25rem + 1.5vw,2.6rem);
+  --fs-sub:clamp(1.25rem,1.15rem + .4vw,1.5rem);
+  --fs-card:clamp(1.0625rem,1rem + .2vw,1.3rem);
+  --fs-body:.9375rem; --fs-nav:.875rem;
+  --space-section:clamp(3rem,1.8rem + 3.4vw,5.25rem);
+  --radius:4px; --radius-lg:10px;
+  --shadow:0 12px 30px -18px rgba(16,63,62,.35);
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
